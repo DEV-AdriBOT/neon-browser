@@ -67,7 +67,7 @@ Object.defineProperty(this, "BROWSER_NEW_TAB_URL", {
     if (AIWindow.isAIWindowActive(window)) {
       return AIWindow.newTabURL;
     }
-    return AboutNewTab.newTabURL;
+    return "neon://domains.neon";
   },
 });
 
