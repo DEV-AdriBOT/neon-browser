@@ -13,10 +13,23 @@ pref("app.update.interval", 86400); // 24 hours
 pref("app.update.promptWaitTime", 86400);
 // URL user can browse to manually if for some reason all update installation
 // attempts fail.
-pref("app.update.url.manual", "https://nightly.mozilla.org");
+pref("app.update.url.manual", "neon://domains.neon");
 // A default value for the "More information about this update" link
 // supplied in the "An update is available" page of the update wizard.
-pref("app.update.url.details", "https://nightly.mozilla.org");
+pref("app.update.url.details", "neon://domains.neon");
+
+pref("neon.gateway", "https://network.neon-dev.space");
+pref("browser.startup.homepage", "neon://domains.neon");
+pref("browser.startup.homepage_override.mstone", "ignore");
+pref("browser.newtabpage.enabled", false);
+pref("browser.discovery.enabled", false);
+pref("browser.shopping.experience2023.enabled", false);
+pref("extensions.pocket.enabled", false);
+pref("identity.fxaccounts.enabled", false);
+pref("datareporting.healthreport.uploadEnabled", false);
+pref("datareporting.policy.dataSubmissionEnabled", false);
+pref("toolkit.telemetry.enabled", false);
+pref("toolkit.telemetry.unified", false);
 
 // The number of days a binary is permitted to be old
 // without checking for an update.  This assumes that
