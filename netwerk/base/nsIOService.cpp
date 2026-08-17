@@ -1216,6 +1216,25 @@ nsresult nsIOService::NewChannelFromURIWithProxyFlagsInternal(
   rv = aURI->GetScheme(scheme);
   if (NS_FAILED(rv)) return rv;
 
+  // A document served from the Neon namespace must never escape to the public
+  // web. Privileged browser services may still use HTTPS for the gateway and
+  // update channel, while content principals are restricted to neon://.
+  if (scheme.EqualsLiteral("http") || scheme.EqualsLiteral("https") ||
+      scheme.EqualsLiteral("ws") || scheme.EqualsLiteral("wss") ||
+      scheme.EqualsLiteral("ftp")) {
+    nsIPrincipal* triggering = aLoadInfo->TriggeringPrincipal();
+    if (triggering && !triggering->IsSystemPrincipal()) {
+      nsCOMPtr<nsIURI> principalURI;
+      triggering->GetURI(getter_AddRefs(principalURI));
+      bool fromNeon = false;
+      if (principalURI &&
+          NS_SUCCEEDED(principalURI->SchemeIs("neon", &fromNeon)) &&
+          fromNeon) {
+        return NS_ERROR_DOM_BAD_URI;
+      }
+    }
+  }
+
   nsCOMPtr<nsIProtocolHandler> handler;
   rv = GetProtocolHandler(scheme.get(), getter_AddRefs(handler));
   if (NS_FAILED(rv)) return rv;

@@ -1,0 +1,10 @@
+ac_add_options --enable-application=browser
+ac_add_options --with-branding=browser/branding/unofficial
+ac_add_options --enable-release
+ac_add_options --disable-debug
+ac_add_options --disable-tests
+ac_add_options --disable-telemetry-reporting
+ac_add_options --enable-update-channel=neon
+ac_add_options --with-app-update-url=https://network.neon-dev.space/v1/updates/%PRODUCT%/%VERSION%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/update.xml
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-neon
+mk_add_options AUTOCLOBBER=1

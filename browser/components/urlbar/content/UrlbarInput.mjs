@@ -4299,6 +4299,9 @@ ${
     keepViewOpen = false
   ) {
     if (this.#isAddressbar) {
+      url = this.#neonOnlyURL(url);
+    }
+    if (this.#isAddressbar) {
       this.#prepareAddressbarLoad(
         url,
         openUILinkWhere,
@@ -4373,6 +4376,21 @@ ${
       // flash since this._on_blur would remove it immediately after.
       this.view.close({ showFocusBorder: false });
     }
+  }
+
+  #neonOnlyURL(url) {
+    const suffixes = new Set(["neon","web","site","page","dev","app","blog","shop","store","game","tech","cloud","home","social","chat","wiki","lab","node","network","art","music","video","space","world","zone","link"]);
+    try {
+      const parsed = new URL(url);
+      if (parsed.protocol === "neon:" || parsed.protocol === "about:") {
+        return url;
+      }
+      if ((parsed.protocol === "http:" || parsed.protocol === "https:") &&
+          suffixes.has(parsed.hostname.split(".").at(-1))) {
+        return `neon://${parsed.host}${parsed.pathname}${parsed.search}${parsed.hash}`;
+      }
+    } catch {}
+    return "neon://domains.neon";
   }
 
   /**
